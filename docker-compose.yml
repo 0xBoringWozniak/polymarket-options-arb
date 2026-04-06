@@ -1,0 +1,11 @@
+services:
+  arb-scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: polyarb-scanner
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./polyarb/audit_logs:/app/polyarb/audit_logs
+    restart: unless-stopped
